@@ -1,0 +1,24 @@
+/* 录音：列表页、提示条、话筒页的「正在录」。颜色同 phone.css */
+.rec-page { position: absolute; inset: 0; z-index: 9; overflow-y: auto; padding: env(safe-area-inset-top) 1.25rem calc(env(safe-area-inset-bottom) + 1.5rem); background: #0b0b0d; color: #fff; }
+.rec-page > header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 .6rem; background: #0b0b0d; }
+.rec-page h2 { font-size: 1.9rem; font-weight: 800; }
+.rec-page > header button { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff14; }
+.rec-page p { margin: .4rem 0; color: #ffffffa6; font-size: .95rem; }
+.rec-page section { margin-top: .7rem; border-radius: 1.1rem; background: #1c1c20; }
+.rec-row { display: block; width: 100%; min-height: 3.6rem; padding: .7rem 1rem; text-align: left; }
+.rec-row b, .rec-row span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rec-row b { font-size: 1.15rem; }
+.rec-row span { color: #ffffffa6; font-size: .9rem; }
+.rec-detail { display: flex; flex-direction: column; gap: .6rem; padding: 0 1rem 1rem; }
+.rec-detail audio { width: 100%; }
+.rec-save, .rec-delete, .rec-pair button, .rec-entry { display: flex; align-items: center; justify-content: center; min-height: 3rem; border-radius: 1rem; background: #ffffff1a; font-weight: 600; }
+.rec-save { background: #ff375f; font-weight: 700; }
+.rec-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.rec-delete { color: #ff6b8a; }
+.rec-delete.sure { background: #ff375f; color: #fff; }
+.rec-entry { width: 100%; margin-top: 1rem; }
+
+.rec-toast { position: absolute; z-index: 10; top: calc(env(safe-area-inset-top) + .6rem); left: 1rem; right: 1rem; min-height: 3rem; padding: .6rem 1rem; border-radius: 1rem; background: #fff; color: #0b0b0d; font-weight: 700; box-shadow: 0 .4rem 1.5rem #000a; }
+
+.rec-live::before { content: ''; display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; border-radius: 50%; background: #ff375f; }
+.phn-mic header .rec-live { color: #ff6b8a; font-weight: 700; }

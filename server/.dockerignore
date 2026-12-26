@@ -1,0 +1,8 @@
+node_modules
+build
+.wrangler
+.git
+data
+songs
+stems
+.env.local

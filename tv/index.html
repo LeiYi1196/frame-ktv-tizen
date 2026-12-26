@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>Frame KTV</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1530;color:#fff;font:34px/1.4 SamsungOneUI,"PingFang SC","Noto Sans SC",sans-serif}
+main{position:absolute;left:50%;top:50%;width:1100px;transform:translate(-50%,-50%);text-align:center}
+h1{font-size:72px;margin:0 0 20px}p{margin:12px 0;opacity:.85}
+input{box-sizing:border-box;width:100%;margin:36px 0 12px;padding:22px 30px;border:4px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:40px;outline:0}
+button{margin:28px 14px 0;padding:18px 52px;border:0;border-radius:40px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;outline:0}
+input.on{border-color:#fff;background:rgba(255,255,255,.2)}button.on{background:#fff;color:#0b1530}
+#e{min-height:48px;color:#ffd27a;opacity:1}[hidden]{display:none}
+</style></head><body>
+<main>
+  <h1>Frame KTV</h1>
+  <p id="s"></p>
+  <input id="u" type="url" placeholder="https://ktv.example.com" autocomplete="off" hidden>
+  <p id="e"></p>
+  <button id="a"></button><button id="b">改地址</button>
+</main>
+<script>
+// 电视应用只是个壳：记住自己的服务器地址，能连上就整页跳过去。界面和歌都在服务器上。
+(function () {
+  var K = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 10009, ESC: 27, IME_DONE: 65376, IME_CANCEL: 65385 };
+  var $ = function (id) { return document.getElementById(id); }, s = $('s'), u = $('u'), e = $('e'), a = $('a'), b = $('b');
+  var url = localStorage.getItem('ktv.url') || '', editing = false, items = [], at = 0, x = null, timer = 0, tries = 0;
+
+  function focus(i) { at = Math.max(0, Math.min(items.length - 1, i)); u.blur(); items.forEach(function (n, j) { n.classList.toggle('on', j === at); }); }
+  function layout(list) { [u, a, b].forEach(function (n) { n.hidden = list.indexOf(n) < 0; n.classList.remove('on'); }); items = list; }
+  function stop() { clearTimeout(timer); if (x) { x.onload = x.onerror = x.ontimeout = null; x.abort(); x = null; } }
+  function fix(t) {   // 没写协议就当 https：手机要 HTTPS 才能用麦克风
+    t = t.trim(); if (!t) return ''; if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+    try { var p = new URL(t); return p.hostname ? p.origin + '/' : ''; } catch (err) { return ''; }
+  }
+
+  function edit() {
+    stop(); editing = true; s.textContent = '填你自己的 Frame KTV 服务器地址'; e.textContent = ''; u.value = url; a.textContent = '连接'; layout([u, a]); focus(0);
+  }
+  function connect() {
+    stop(); editing = false; tries = 0; s.textContent = '正在连接 ' + url; e.textContent = ''; a.textContent = '重试'; layout([a, b]); focus(1);
+    timer = setTimeout(probe, 1200);   // 留一秒多，地址填错了还来得及按 OK 改
+  }
+  function probe() {   // 先探测再跳，免得跳到一张打不开的网页出不来
+    x = new XMLHttpRequest(); x.timeout = 6000;
+    x.onload = function () {
+      if (x.status >= 200 && x.status < 400) { localStorage.setItem('ktv.url', url); location.replace(url); } else fail('服务器返回 ' + x.status);
+    };
+    x.onerror = x.ontimeout = function () { fail('连不上'); };
+    x.open('GET', url); x.send();
+  }
+  function fail(why) {
+    x = null; tries++; e.textContent = why + '（第 ' + tries + ' 次），5 秒后再试。确认服务器开着、地址没写错。';
+    if (tries === 1) focus(0); timer = setTimeout(probe, 5000);
+  }
+  function press() {
+    var n = items[at];
+    if (n === u) { u.focus(); return; }
+    if (n === b) return edit();
+    if (editing) { var f = fix(u.value); if (!f) { e.textContent = '地址不对，例如 https://ktv.example.com'; return focus(0); } url = f; }
+    connect();
+  }
+  function quit() { stop(); try { tizen.application.getCurrentApplication().exit(); } catch (err) {} }
+
+  document.addEventListener('keydown', function (ev) {
+    var k = ev.keyCode, typing = document.activeElement === u;
+    if (typing) {   // 打字时方向键归输入法；完成 / 取消后回到我们自己的光标
+      if (k === K.IME_DONE || k === K.OK) focus(1); else if (k === K.IME_CANCEL || k === K.BACK || k === K.ESC) focus(0); else return;
+      return ev.preventDefault();
+    }
+    if (k === K.OK) press();
+    else if (k === K.UP || k === K.LEFT) focus(at - 1);
+    else if (k === K.DOWN || k === K.RIGHT) focus(at + 1);
+    else if (k === K.BACK || k === K.ESC) { if (editing && url) connect(); else quit(); }
+    else return;
+    ev.preventDefault();
+  });
+  [a, b].forEach(function (n) { n.onclick = function () { focus(items.indexOf(n)); press(); }; });
+  if (url) connect(); else edit();
+})();
+</script></body></html>

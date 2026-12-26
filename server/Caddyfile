@@ -1,0 +1,12 @@
+{$KTV_DOMAIN} {
+	# Debug interface of the bundled runtime, never expose it
+	handle /cdn-cgi/local/* {
+		respond 404
+	}
+	handle /stems/* {
+		reverse_proxy 127.0.0.1:3011
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3010
+	}
+}

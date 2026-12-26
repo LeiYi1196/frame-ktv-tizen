@@ -1,0 +1,129 @@
+/* TVLab 新手机端。颜色和电视播放页一致：黑底、白字、粉色 #ff375f */
+.phn { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; max-width: 45rem; margin: 0 auto; background: #0b0b0d; color: #fff; font-size: 1rem; line-height: 1.35; padding: env(safe-area-inset-top) 0 0; -webkit-tap-highlight-color: transparent; container-type: inline-size; }
+.phn-top button, .phn-back, .phn-search button, .phn-hot button, .phn-row > button, .phn-now button, .phn-tabs button, .phn-mic button, .phn-step > button, .phn-sheet > header button, .phn-pad button { display: flex; align-items: center; justify-content: center; }
+.phn button:disabled { opacity: .35; }
+.phn button:active:not(:disabled) { opacity: .7; }
+.phn b, .phn strong { font-weight: 700; }
+
+.phn-top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: .9rem 1rem .5rem 1.25rem; }
+.phn-top h1 { font-size: 1.9rem; font-weight: 800; }
+.phn-top button, .phn-back { width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; background: #ffffff14; }
+.phn-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.phn-page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.phn-search { flex: none; display: flex; align-items: center; gap: .5rem; height: 3.1rem; margin: .25rem 1rem .75rem; padding: 0 .4rem 0 1rem; border-radius: 1rem; background: #1c1c20; color: #ffffffb0; }
+.phn-search.on { background: #ff375f; color: #fff; }
+.phn-search input { flex: 1; min-width: 0; font-size: 1.1rem; color: #fff; background: none; outline: none; }
+.phn-search input::placeholder { color: #ffffff8c; }
+.phn-search.on input::placeholder { color: #fff; }
+.phn-search button { width: 2.5rem; height: 2.5rem; }
+.phn-note { flex: none; margin: 0 1rem .75rem; padding: .6rem 1rem; border-radius: .9rem; background: #ffd4791f; color: #ffd479; text-align: left; }
+.phn-hot { flex: none; display: flex; gap: 1rem; padding: 0 1.25rem .9rem; overflow-x: auto; scrollbar-width: none; }
+.phn-hot button { flex: none; width: 4rem; flex-direction: column; gap: .4rem; font-size: .85rem; white-space: nowrap; overflow: hidden; color: #ffffffd0; }
+.phn-hot i { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #ff375f2e; color: #ff6b8a; }
+.phn-bar { flex: none; display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; padding: 0 1.25rem .4rem; color: #ffffffa6; }
+.phn-seg { flex: none; display: flex; padding: 3px; border-radius: 1rem; background: #1c1c20; }
+.phn-seg button { min-width: 2.75rem; min-height: 2.75rem; padding: .35rem .7rem; border-radius: .8rem; font-size: .95rem; font-weight: 600; color: #ffffffb0; }
+.phn-seg .on { background: #3a3a40; color: #fff; }
+.phn-artist { flex: none; display: flex; align-items: center; gap: .9rem; padding: .25rem 1rem 1rem; }
+.phn-artist > div:not(.phn-seg):not([style]) { flex: 1; min-width: 0; }
+.phn-artist h2 { font-size: 1.5rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phn-artist span { color: #ffffffa6; }
+
+.phn-list { flex: 1; min-height: 0; }
+.phn-list.scroll { overflow-y: auto; }
+.phn-row { display: flex; align-items: center; gap: .85rem; height: 4.25rem; padding: 0 1rem 0 1.25rem; }
+.phn-row:active { background: #ffffff0f; }
+.phn-row > div:not([style]) { flex: 1; min-width: 0; }
+.phn-row b, .phn-row span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phn-row b { font-size: 1.1rem; font-weight: 600; }
+.phn-row span { font-size: .9rem; color: #ffffffa6; }
+.phn-row u { text-decoration: none; margin-right: .4rem; padding: 0 .35rem; border-radius: .3rem; background: #0a84ff; color: #fff; font-size: .75rem; }
+.phn-row > button { flex: none; width: 2.4rem; height: 2.75rem; color: #ffffff80; }
+.phn-row > strong { flex: none; min-width: 3.4rem; padding: .4rem 0; border-radius: 1.2rem; text-align: center; background: #ff375f; font-size: .95rem; }
+.phn-row > strong.done { background: none; color: #ffffff8c; font-weight: 500; }
+.phn-row > em { flex: none; font-style: normal; color: #ffffff8c; }
+/* 歌曲行多了心形按钮：收紧间距给歌名留地方，按钮点按区域 44px */
+.phn-row.phn-song { gap: .4rem; padding: 0 .6rem 0 .75rem; }
+.phn-song > button { width: 2.75rem; }
+.phn-song > button.fav { color: #ff375f; }
+.phn-song span i { font-style: normal; margin-right: .2rem; color: #ffd479; }
+.phn-open { background: #ffffff0d; }
+.phn-acts { display: flex; flex-wrap: wrap; gap: .5rem; padding: .2rem 1.25rem 1rem; }
+.phn-acts button { flex: 1 0 28%; height: 2.9rem; border-radius: .9rem; background: #ffffff1a; font-weight: 600; }
+.phn-acts .red { color: #ff6b8a; }
+.phn-start { height: 2.5rem; padding: 0 1.3rem; border-radius: 1.25rem; background: #ff375f; font-weight: 700; color: #fff; }
+.phn-empty { align-items: center; justify-content: center; gap: 1.5rem; font-size: 1.2rem; }
+
+.phn-now { flex: none; display: flex; align-items: center; gap: .8rem; margin: 0 .6rem; padding: .5rem .5rem .5rem .6rem; border-radius: 1.1rem; background: #33161e; }
+.phn-now > div:not([style]) { flex: 1; min-width: 0; }
+.phn-now b, .phn-now span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phn-now span { font-size: .85rem; color: #ffb3c2; }
+.phn-now button { width: 3rem; height: 3rem; flex: none; }
+.phn-tabs { flex: none; display: flex; padding: .4rem 0 calc(.4rem + env(safe-area-inset-bottom)); }
+.phn-tabs button { position: relative; flex: 1; flex-direction: column; gap: .1rem; font-size: .8rem; font-weight: 600; color: #ffffff8c; }
+.phn-tabs .on { color: #ff375f; }
+.phn-tabs i { position: absolute; top: -.2rem; left: calc(50% + .5rem); min-width: 1.3rem; padding: 0 .3rem; border-radius: 1rem; background: #ff375f; color: #fff; font-style: normal; font-size: .8rem; line-height: 1.3rem; text-align: center; }
+.phn-lost { position: absolute; z-index: 9; top: calc(env(safe-area-inset-top) + .5rem); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: .5rem 1.2rem; border-radius: 1.5rem; background: #ffd479; color: #201500; font-weight: 600; }
+
+/* 话筒页。flip：整页转 180°，安全区上下也跟着换；底下多留一截给握着的手 */
+.phn-mic { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + .5rem) 1.25rem calc(env(safe-area-inset-bottom) + 1rem); background: radial-gradient(120% 45% at 50% 0, color-mix(in srgb, var(--me) 38%, #0b0b0d), #0b0b0d); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.phn-mic.flip { transform: rotate(180deg); padding: calc(env(safe-area-inset-bottom) + .5rem) 1.25rem calc(env(safe-area-inset-top) + 3.5rem); }
+.phn-meter { flex: none; height: 3.5rem; display: flex; align-items: center; justify-content: center; gap: .35rem; }
+.phn-meter b { width: .3rem; height: 100%; border-radius: .2rem; background: var(--me); transform: scaleY(.08); }
+.phn-micoff { flex: none; height: 3.5rem; gap: .4rem; border-radius: 1.2rem; background: #ffffff1a; font-weight: 600; }
+.phn-mic > header { flex: none; display: flex; align-items: center; gap: .6rem; padding: .5rem 0; }
+.phn-mic > header > div { flex: 1; min-width: 0; }
+.phn-mic > header b, .phn-mic > header span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phn-mic > header b { font-size: 1.15rem; }
+.phn-mic > header span { color: #ffffffb0; }
+.phn-mic > header button { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff1a; }
+.phn-mic > header .phn-leave { width: auto; gap: .35rem; padding: 0 .9rem; border-radius: 1.4rem; font-weight: 600; }
+.phn-mic main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center; overflow: hidden; }
+.phn-mic main p { font-size: 1.3rem; color: #ffffffa6; text-wrap: balance; }
+.phn-mic main em { font-style: normal; color: #ffd479; }
+.phn-line { font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.phn-line i { font-style: normal; color: #ffffffb8; animation: phn-sung linear both; white-space: pre-wrap; }
+@keyframes phn-sung { to { color: var(--me); } }
+.phn-go { min-width: 12rem; padding: 1.1rem 2.2rem; border-radius: 2.2rem; background: #ff375f; font-size: 1.5rem; font-weight: 800; }
+.phn-go.ghost { background: #ffffff24; }
+.phn-mic footer { flex: none; display: flex; flex-direction: column; gap: .7rem; }
+.phn-pair { display: flex; gap: .7rem; }
+.phn-pair > button { flex: 1; }
+.phn-big { position: relative; overflow: hidden; height: 5rem; gap: .5rem; border-radius: 1.4rem; background: #ffffff1f; font-size: 1.2rem; font-weight: 700; touch-action: none; }
+.phn-big > * { position: relative; }
+.phn-hold::before { content: ''; position: absolute; inset: 0; background: #ff375f; transform: scaleX(0); transform-origin: 0 0; }
+.phn-hold.holding::before { transform: scaleX(1); transition: transform .7s linear; }
+.phn-step { display: flex; align-items: center; height: 4rem; border-radius: 1.4rem; background: #ffffff14; }
+.phn-step > button { width: 5rem; height: 100%; flex: none; }
+.phn-step > div { flex: 1; text-align: center; }
+.phn-step small { display: block; font-size: .85rem; color: #ffffffa6; }
+.phn-step strong { font-size: 1.2rem; }
+.phn-pair.small button { height: 3rem; border-radius: 1.1rem; background: #ffffff14; font-weight: 600; }
+
+.phn-shade { position: absolute; inset: 0; z-index: 8; background: #000a; display: flex; align-items: flex-end; }
+.phn-sheet { width: 100%; max-height: 90%; overflow-y: auto; padding: 0 1.25rem calc(env(safe-area-inset-bottom) + 1.5rem); border-radius: 1.6rem 1.6rem 0 0; background: #17171a; }
+.phn-sheet > header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0 .6rem; background: #17171a; }
+.phn-sheet h2 { font-size: 1.5rem; font-weight: 800; }
+.phn-sheet h3 { margin: 1.4rem 0 .6rem; font-size: 1.1rem; font-weight: 700; }
+.phn-sheet > header button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff14; }
+.phn-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 20rem; margin: 0 auto; }
+.phn-pad button { height: 3.6rem; border-radius: 1.1rem; background: #ffffff1a; font-weight: 800; }
+.phn-end { width: 100%; height: 3.3rem; margin-top: 1.6rem; border-radius: 1.2rem; background: #ffffff14; color: #ff6b8a !important; font-weight: 700; }
+.phn-end.sure { background: #ff375f; color: #fff !important; }
+
+.phn-join { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem; padding: 2rem; }
+.phn-join img { width: 5rem; height: 5rem; border-radius: 1.2rem; }
+.phn-join h1 { font-size: 2rem; font-weight: 800; }
+.phn-join p { color: #ffffffb0; }
+.phn-join p b { color: #fff; letter-spacing: .15em; }
+.phn-join label { width: 100%; max-width: 20rem; color: #ffffffa6; font-size: .95rem; }
+.phn-join input { display: block; width: 100%; margin-top: .4rem; padding: .9rem 1.1rem; border-radius: 1rem; background: #1c1c20; color: #fff; font-size: 1.25rem; outline: none; }
+.phn-join .phn-go { width: 100%; max-width: 20rem; }
+.phn-join em { font-style: normal; color: #ffd479; text-align: center; }
+
+/* 「更多」里的声音面板沿用旧组件，只改样子 */
+.phn-sheet [data-test='mix-panel'] { padding: 0; background: none; }
+.phn-sheet [data-test='mix-panel'] strong { color: #fff; }
+.phn-sheet [data-test='mix-panel'] button { width: 100%; min-height: 3rem; padding: 0 1rem; border-radius: 1rem; background: #ffffff1a; font-weight: 600; }
+.phn-sheet input[type='range'] { appearance: none; -webkit-appearance: none; height: 2.2rem; background: linear-gradient(#ffffff30, #ffffff30) center / 100% .4rem no-repeat; }
+.phn-sheet input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #ff375f; }

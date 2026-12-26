@@ -1,0 +1,23 @@
+services:
+  ktv:
+    build: .
+    image: frame-ktv:latest
+    container_name: frame-ktv
+    restart: unless-stopped
+    # Host networking is required: the microphone relay has to advertise the server's LAN address to the phones.
+    # Listens on 3010 (web app and rooms), 3011 (audio) and 3480 (microphone relay). Keep these inside your network.
+    network_mode: host
+    volumes:
+      - ./songs:/app/songs:ro
+      - ./stems:/app/stems:ro
+      - ./data:/app/data
+  # HTTPS in front of the app. Delete this service if you already run a reverse proxy, and copy the two rules from Caddyfile.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      KTV_DOMAIN: ${KTV_DOMAIN:?set KTV_DOMAIN in .env.local, see README}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy:/data

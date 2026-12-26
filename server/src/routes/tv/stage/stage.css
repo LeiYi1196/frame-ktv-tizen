@@ -1,0 +1,87 @@
+/* TVLab 新播放页。按 1920×1080 画，外层整体缩放。
+   会动的东西只用 transform / opacity（交给显卡合成）；不用 blur / backdrop-filter / box-shadow 动画。 */
+.stg { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; color: #fff; font-weight: 700; pointer-events: none; contain: strict; }
+.stg-scrim { position: absolute; inset: 0; background: linear-gradient(#0009 0, #0003 22%, #0004 50%, #000c 88%, #000d); }
+.stg-top { position: absolute; left: 96px; right: 96px; top: 48px; height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.stg-song { min-width: 0; }
+.stg-song b { display: block; font-size: 40px; line-height: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stg-song span { font-size: 30px; line-height: 38px; font-weight: 500; opacity: .75; white-space: nowrap; }
+.stg-scores { display: flex; gap: 20px; flex: none; }
+.stg-score { display: flex; align-items: center; gap: 16px; height: 76px; padding: 0 30px; border-radius: 38px; background: #0008; font-size: 44px; font-variant-numeric: tabular-nums; contain: layout paint; }
+.stg-score em { font-style: normal; font-size: 30px; font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stg-score i { width: 22px; height: 22px; border-radius: 50%; flex: none; will-change: transform; }
+.stg-score.off i { background: none !important; border: 4px solid #ff453a; }
+.stg-score span { position: relative; width: 220px; height: 44px; }
+.stg-score b { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.stg-score b svg { display: block; fill: #fff4; }
+.stg-score b + b { width: 0; }
+.stg-score b + b svg { fill: #ffd479; }
+.stg-score u { text-decoration: none; height: 36px; visibility: hidden; }
+.stg-score.off::after { content: '手机断开'; font-size: 30px; font-weight: 600; color: #ffd479; }
+.stg-score.lead u { visibility: visible; }
+
+.stg-block { position: absolute; left: 96px; width: 1728px; }
+.stg-lane { position: absolute; inset: 0 0 auto; }
+.stg-lane canvas { position: absolute; top: 0; left: 0; }
+.stg-cursor { position: absolute; top: 0; left: -2px; width: 4px; height: 100%; border-radius: 2px; background: #fff; will-change: transform; }
+.stg-fx { position: absolute; left: -48px; top: -48px; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(#fffc 0, #ffd47988 30%, #ffd47900 70%); opacity: 0; will-change: transform, opacity; }
+.stg-lyric { position: absolute; left: 0; right: 0; text-align: center; white-space: pre; line-height: 1.25; }
+.stg-wipe { position: relative; display: inline-block; }
+.stg-wipe > span { opacity: .7; }
+.stg-clip { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.stg-clip > i { display: block; font-style: normal; color: var(--sung, #ff6b8a); will-change: transform; }
+.stg-next { opacity: .7; font-weight: 600; }
+.stg-dots { position: absolute; display: flex; gap: 18px; left: 50%; transform: translateX(-50%); }
+.stg-dots i { width: 20px; height: 20px; border-radius: 50%; background: #fff; opacity: 0; will-change: opacity; }
+.stg-tag { position: absolute; left: 0; padding: 4px 22px; border-radius: 28px; font-size: 30px; line-height: 44px; }
+.stg-block .stg-body { transition: opacity .3s; }
+.stg-block.dim .stg-body { opacity: .45; }
+
+.stg-bar { position: absolute; left: 96px; right: 96px; bottom: 52px; height: 6px; border-radius: 3px; background: #fff3; overflow: hidden; }
+.stg-bar i { display: block; height: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(0); }
+.stg-prompt { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); padding: 12px 36px; border-radius: 40px; background: #000b; font-size: 32px; line-height: 44px; white-space: nowrap; }
+.stg-prompt kbd { font: inherit; margin: 0 10px; padding: 2px 16px; border-radius: 10px; background: #fff; color: #111; }
+.stg-paused { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 20px; background: #000a; font-size: 64px; }
+.stg-paused small { font-size: 32px; font-weight: 500; opacity: .8; }
+
+.stg-intro { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh; background: #0b0b0d; color: #fff; text-align: center; }
+.stg-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; }
+.stg-intro > :not(canvas) { position: relative; }
+.stg-intro img { width: 30vh; height: 30vh; border-radius: 2.4vh; object-fit: cover; }
+.stg-intro h1 { font-size: 6.6vh; font-weight: 800; line-height: 1.2; }
+.stg-intro p { font-size: 3.4vh; opacity: .8; }
+.stg-intro ul { display: flex; gap: 2vh; margin-top: 2vh; font-size: 3vh; font-weight: 600; }
+.stg-intro li { display: flex; align-items: center; gap: 1.2vh; padding: 1.2vh 2.6vh; border-radius: 5vh; background: #0008; }
+.stg-intro li i { width: 2vh; height: 2vh; border-radius: 50%; }
+
+.stg-menu { position: absolute; right: 0; top: 0; bottom: 0; width: 680px; padding: 60px 96px 0 60px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(90deg, #0b0b0d00, #0b0b0d 14%); font-size: 36px; }
+.stg-menu > div { display: flex; justify-content: space-between; align-items: center; height: 88px; padding: 0 32px; border-radius: 22px; white-space: nowrap; }
+.stg-menu > div.on { background: #ff375f; }
+.stg-menu > div.off { opacity: .7; }
+.stg-menu > div.off.on { background: #ffffff2e; }
+.stg-menu b { font-size: 32px; font-weight: 600; }
+.stg-menu small { margin: 14px 32px 0; font-size: 30px; font-weight: 500; opacity: .75; white-space: nowrap; }
+
+/* 唱完的最终评分 */
+.stg-res { display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 96px; background: #0009; text-align: center; }
+.stg-res header { width: 100%; }
+.stg-res h1 { font-size: 64px; line-height: 80px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stg-res p { font-size: 40px; line-height: 52px; font-weight: 500; opacity: .75; }
+.stg-res ul { display: flex; flex-direction: column; gap: 40px; }
+.stg-res li { display: flex; align-items: center; justify-content: center; gap: 48px; height: 100px; --w: 400px; }
+/* 单人：左边补一块和「新纪录」等宽的空位，星星和分数才居中 */
+.stg-res em { width: 320px; font-style: normal; font-size: 48px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stg-res span { position: relative; flex: none; width: var(--w); height: calc(var(--w) / 5); }
+.stg-res span svg { display: block; width: var(--w); height: calc(var(--w) / 5); fill: #fff4; }
+.stg-res span i { position: absolute; top: 0; bottom: 0; left: 0; overflow: hidden; animation: stg-res-fill 1.5s .3s ease-out both; }
+.stg-res span i svg { fill: #ffd479; }
+.stg-res strong { width: 140px; font-size: 80px; text-align: left; font-variant-numeric: tabular-nums; }
+.stg-res u { width: 180px; text-decoration: none; font-size: 40px; color: #ff6b8a; text-align: left; white-space: nowrap; }
+/* 多人：名字短、靠右对齐，整体往左收一点才居中 */
+.stg-res li:not(:only-child) { margin-right: 140px; }
+/* 单人：大星居中，分数和「新纪录」在下面 */
+.stg-res li:only-child { flex-direction: column; gap: 24px; height: auto; --w: 900px; }
+.stg-res li:only-child strong { width: auto; font-size: 120px; line-height: 130px; text-align: center; }
+.stg-res li:only-child u { width: auto; height: 60px; font-size: 48px; line-height: 60px; text-align: center; }
+.stg-res footer { width: 100%; font-size: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@keyframes stg-res-fill { from { width: 0; } }

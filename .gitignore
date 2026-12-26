@@ -1,0 +1,8 @@
+dist/
+node_modules/
+server/build/
+server/.wrangler/
+server/data/
+server/.env.local
+*.p12
+.DS_Store
